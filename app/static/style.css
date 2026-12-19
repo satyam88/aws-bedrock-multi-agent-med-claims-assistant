@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f6f9; color: #1b1f24; }
+header { padding: 16px 24px; background: #232f3e; color: #fff; }
+header h1 { margin: 0; font-size: 20px; }
+header p { margin: 4px 0 0; opacity: .85; font-size: 13px; }
+main { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; padding: 16px 24px; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+.panel { background: #fff; border: 1px solid #dde2e8; border-radius: 10px; padding: 16px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+#messages { height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+.msg { max-width: 80%; padding: 8px 12px; border-radius: 10px; white-space: pre-wrap; line-height: 1.4; }
+.msg.user { align-self: flex-end; background: #232f3e; color: #fff; }
+.msg.assistant { align-self: flex-start; background: #eef1f5; }
+.msg .meta { display: block; font-size: 11px; opacity: .7; margin-top: 4px; }
+form { display: flex; gap: 8px; margin-top: 12px; }
+input, select { flex: 1; padding: 8px 10px; border: 1px solid #c5ccd5; border-radius: 8px; font-size: 14px; }
+button { padding: 8px 14px; border: 0; border-radius: 8px; background: #232f3e; color: #fff; cursor: pointer; }
+button.secondary { background: #e2e6eb; color: #1b1f24; }
+h2 { font-size: 15px; margin: 4px 0 8px; }
+#trace { font-size: 12px; padding-left: 18px; max-height: 240px; overflow-y: auto; }
+#trace li { margin-bottom: 4px; }
+.hint { font-size: 12px; color: #5b6470; margin: 0 0 8px; }
+.card { border: 1px solid #dde2e8; border-radius: 8px; padding: 8px; margin-bottom: 8px; font-size: 13px; }
+.card .actions { display: flex; gap: 6px; margin-top: 6px; }

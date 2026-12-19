@@ -1,0 +1,56 @@
+{
+  "policies": [
+    {
+      "policy_number": "P-1001",
+      "holder": "Anita Rao",
+      "type": "Individual Health",
+      "sum_insured_inr": 500000,
+      "deductible_inr": 10000,
+      "status": "active",
+      "valid_until": "2027-03-31",
+      "copay_percent": 0
+    },
+    {
+      "policy_number": "P-1002",
+      "holder": "Vikram Singh",
+      "type": "Family Floater",
+      "sum_insured_inr": 1000000,
+      "deductible_inr": 0,
+      "status": "active",
+      "valid_until": "2027-06-30",
+      "copay_percent": 0
+    },
+    {
+      "policy_number": "P-1003",
+      "holder": "Meera Iyer",
+      "type": "Senior Citizen Health",
+      "sum_insured_inr": 300000,
+      "deductible_inr": 25000,
+      "status": "active",
+      "valid_until": "2027-01-15",
+      "copay_percent": 10
+    }
+  ],
+  "claims": [
+    {
+      "id": "CLM-7001",
+      "policy_number": "P-1001",
+      "claim_type": "hospitalisation",
+      "hospital_name": "Apollo Hospital, Bengaluru",
+      "amount_inr": 42000,
+      "incident_date": "2026-11-02",
+      "description": "Two-day hospital stay for dengue",
+      "status": "approved"
+    },
+    {
+      "id": "CLM-7002",
+      "policy_number": "P-1002",
+      "claim_type": "hospitalisation",
+      "hospital_name": "Fortis Hospital, Mohali",
+      "amount_inr": 120000,
+      "incident_date": "2026-12-01",
+      "description": "Appendix surgery for the policyholder's son",
+      "status": "pending_review"
+    }
+  ]
+}

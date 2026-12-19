@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureLife Medical Claims Agents</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>SecureLife Health · Medical Claims Assistant</h1>
+    <p>Multi-agent support on Amazon Bedrock · runtime: <span id="runtime">…</span></p>
+  </header>
+  <main>
+    <section class="panel chat">
+      <div class="row">
+        <label>Signed in as
+          <select id="employee"></select>
+        </label>
+        <button id="new-case" type="button">New conversation</button>
+      </div>
+      <div id="messages" aria-live="polite"></div>
+      <form id="chat-form">
+        <input id="message" autocomplete="off" maxlength="2000"
+               placeholder="e.g. Is cataract surgery covered? · File a claim for ₹85,000 at Apollo Hospital · Status of CLM-7001?">
+        <button type="submit">Send</button>
+      </form>
+    </section>
+    <section class="panel side">
+      <h2>Agent trace</h2>
+      <ol id="trace"></ol>
+      <h2>Adjuster review</h2>
+      <p class="hint">Human-in-the-loop: medical claims above ₹50,000 wait here.</p>
+      <div id="approvals"></div>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
