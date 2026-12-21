@@ -148,10 +148,11 @@ went wrong. Set `JUDGE_MODEL_ID` to judge with a different model from the one th
 
 ## Deploy on AWS
 
-Build the image and push it to Amazon ECR, then run it on **AWS App Runner** or **Amazon ECS on Fargate**:
+Build the image and push it to Amazon ECR, then run it on **Amazon ECS** (Express Mode is the simplest option; AWS App
+Runner no longer accepts new customers). The app has no sign-in, so do not leave it open to the internet:
 
 ```bash
-docker build -t med-claims-agents .
+docker build --platform linux/amd64 -t med-claims-agents .
 ```
 
 Give the service an IAM role with the Bedrock permissions above instead of access keys, and pass the
