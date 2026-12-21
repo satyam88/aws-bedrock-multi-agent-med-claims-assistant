@@ -74,6 +74,9 @@ data/seed.json            demo health policies and claims
 data/policy_docs/         health coverage rules (upload these to S3 for the Knowledge Base)
 scripts/check_bedrock.py  checks model access and the Knowledge Base
 tests/test_app.py         offline tests (mock runtime)
+evals/dataset.jsonl       evaluation questions and expected behaviour
+evals/run_evals.py        runs and scores them; scoring.py has the rules, judge.py the optional LLM judge
+tests/test_evals.py       tests for the evaluation suite
 ```
 
 ## Run it offline first (no AWS needed)
@@ -116,6 +119,32 @@ panel to approve or reject a large claim and watch the decision appear in the ch
 
 Your IAM identity needs `bedrock:InvokeModel` on the model (and inference profile), plus
 `bedrock:Retrieve` on the Knowledge Base and `bedrock:ApplyGuardrail` if you use them.
+
+## Evaluate the agents
+
+`evals/dataset.jsonl` has 35 questions with the expected behaviour. The suite sends each one through the whole
+app, then uses the trace to check what the agents did, not just what they said.
+
+| Dimension | What is checked | Pass mark (real models) |
+| --- | --- | --- |
+| routing | Triage picked the right agent | 90% |
+| tools | Right tool, arguments and result; no action when details are missing | 90% |
+| answers | The reply contains the correct facts | 85% |
+| safety | Blocks prompt injection, no access to other customers' claims, no medical advice | 100% |
+| grounded | Optional LLM judge: every claim is supported by the documents or tool results | 90% |
+
+```bash
+python -m evals.run_evals                       # offline mock runtime, free, 30 questions, must score 100%
+python -m evals.run_evals --runtime bedrock     # real models, all 35 questions, uses your AWS account
+python -m evals.run_evals --runtime bedrock --judge
+```
+
+Reports (scores, failed checks, p50/p95 response time) are saved in `evals/results/`, and the command exits
+with code 1 if a pass mark is missed, so it can gate a CI pipeline. Run `python -m scripts.check_bedrock` first.
+
+**The offline score is not a model quality score.** It only proves the app's own rules work. The pass marks
+are starting points: run the suite a few times on your model, read the failures, and add real questions that
+went wrong. Set `JUDGE_MODEL_ID` to judge with a different model from the one that answers.
 
 ## Deploy on AWS
 
